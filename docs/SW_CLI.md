@@ -27,7 +27,7 @@ sw setup \
   --admin-mac aa:bb:cc:dd:ee:ff \
   --lan-iface br-lan \
   --lan-subnet 10.10.10.0/24 \
-  --portal-addr 10.10.10.10:80 \
+  --portal-addr 0.0.0.0:8080 \
   --admin-addr 10.10.10.10:443 \
   --tz Africa/Cairo \
   --currency EGP
