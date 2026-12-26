@@ -1,0 +1,5 @@
+# Local temp / archives
+*.tar.gz
+SHA256SUMS
+.DS_Store
+Thumbs.db
