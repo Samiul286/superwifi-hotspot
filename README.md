@@ -30,8 +30,8 @@ The installer detects your CPU architecture (`armv7`, `arm64`, or `x86_64`), ver
 > This repository hosts compiled OpenWrt builds, installer script, and documentation for the **`v11.14-replica`** build.
 > Source code is maintained separately in a private repository.
 
-> [!IMPORTANT]
-> Current Linux OpenWrt driver status: core SQLite store, REST APIs, Admin Dashboard, Customer Portal, `sw` CLI, and basic `nftables` (`superwifi`, `superwifi_dns`, `dot_block`) + `/proc/net/arp` hooks are included. Full `tc` HTB/IFB per-user shaping, automated `uci` Wi-Fi radio editing with 3-minute rollback, and `dnsmasq` family filter config provisioning are in active development.
+> [!TIP]
+> **`install.sh` is BusyBox-safe** (uses `mkdir -p`, `cp`, `chmod`, atomic `mv`, and installs `tc-full`, `ip-full`, `conntrack`, `kmod-ifb`, `kmod-sched-core`, `kmod-sched` via `apk` or `opkg`). After installing, run **`sw setup`** to configure your LAN, generate HTTPS certs, load `nftables` (`superwifi`, `forward_guard`, `dns_guard`, `captive_http`, `admin_guard`) + `tc` HTB/`ifb4<lan>` shaping + `dnsmasq` Option 114/family filter, and start the service.
 
 ---
 
