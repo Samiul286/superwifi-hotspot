@@ -122,6 +122,9 @@ fi
 [ -f "$TMP/superwifi/files/superwifi.init" ] && put_exec "$TMP/superwifi/files/superwifi.init" /etc/init.d/superwifi
 [ -f "$TMP/superwifi/files/99-superwifi.hotplug" ] && put_exec "$TMP/superwifi/files/99-superwifi.hotplug" /etc/hotplug.d/iface/99-superwifi
 [ -f "$TMP/superwifi/files/ntp-hotplug" ] && put_exec "$TMP/superwifi/files/ntp-hotplug" /etc/hotplug.d/ntp/20-bago
+if [ ! -f /var/run/bago/ntp-synced ]; then
+	/etc/init.d/sysntpd restart >/dev/null 2>&1 || true
+fi
 
 say "Installed! Nothing about your network has changed yet."
 say "Next step: run  sw setup"
